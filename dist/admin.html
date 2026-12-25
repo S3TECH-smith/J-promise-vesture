@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — J Promise Vesture</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-page">
+<header class="site-header">
+  <a class="brand" href="/">
+    <span class="brand-name">J&nbsp;Promise <em>Vesture</em></span>
+    <span class="brand-motto">Admin dashboard</span>
+  </a>
+  <nav class="site-nav" aria-label="Admin">
+    <a href="/">View store</a>
+    <button type="button" class="link-btn" id="logout-btn" hidden>Log out</button>
+  </nav>
+</header>
+
+<main class="admin-main">
+  <section id="login-panel" class="panel login-panel">
+    <h1>Admin login</h1>
+    <p class="muted">Enter the admin password you set in Netlify as <code>ADMIN_PASSWORD</code>.</p>
+    <form id="login-form">
+      <label class="field"><span>Password</span>
+        <input type="password" id="login-password" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn-gold btn-block" type="submit">Log in</button>
+      <p class="form-msg" id="login-msg" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="dashboard" hidden>
+    <section class="panel">
+      <h2 id="product-form-title">Add a piece</h2>
+      <form id="product-form">
+        <input type="hidden" id="p-id">
+        <div class="form-grid">
+          <label class="field"><span>Name *</span>
+            <input id="p-name" required maxlength="120" placeholder="e.g. Royal Agbada Set">
+          </label>
+          <label class="field"><span>Price *</span>
+            <input id="p-price" type="number" min="0" step="0.01" required placeholder="e.g. 85000">
+          </label>
+          <label class="field"><span>Category</span>
+            <select id="p-category">
+              <option>Clothing</option>
+              <option>Shoes</option>
+              <option>Accessories</option>
+              <option>More</option>
+            </select>
+          </label>
+          <label class="field"><span>Sizes (comma separated)</span>
+            <input id="p-sizes" placeholder="e.g. S, M, L, XL  or  42, 43, 44">
+          </label>
+          <label class="field"><span>Stock (leave blank if not tracked)</span>
+            <input id="p-stock" type="number" min="0" step="1" placeholder="e.g. 10">
+          </label>
+          <label class="check-field">
+            <input type="checkbox" id="p-featured"> Featured piece
+          </label>
+        </div>
+        <label class="field"><span>Description</span>
+          <textarea id="p-description" rows="3" maxlength="1000" placeholder="Fabric, fit, colours, anything customers should know…"></textarea>
+        </label>
+
+        <div class="field">
+          <span>Photos / videos (up to 6, each under 4.5&nbsp;MB)</span>
+          <div id="media-preview" class="media-preview"></div>
+          <input type="file" id="p-files" accept="image/*,video/*" multiple>
+          <p class="muted small">Short, compressed videos work best. The first photo/video is the cover customers see first.</p>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-gold" type="submit" id="save-btn">Save piece</button>
+          <button class="btn btn-ghost" type="button" id="reset-btn">Clear form</button>
+        </div>
+        <p class="form-msg" id="product-msg" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Your pieces (<span id="product-count">0</span>)</h2>
+      <div id="admin-products" class="admin-products"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Store settings</h2>
+      <form id="settings-form">
+        <div class="form-grid">
+          <label class="field"><span>WhatsApp number (with country code)</span>
+            <input id="s-whatsapp" placeholder="+234 902 599 7183">
+          </label>
+          <label class="field"><span>Currency symbol</span>
+            <input id="s-currency" maxlength="4" placeholder="₦">
+          </label>
+          <label class="field"><span>Store address</span>
+            <input id="s-address" placeholder="Shop address customers can visit">
+          </label>
+          <label class="field"><span>Opening hours</span>
+            <input id="s-hours" placeholder="e.g. Mon–Sat, 9am–7pm">
+          </label>
+          <label class="field span-2"><span>Google Maps link (optional — otherwise directions use the address)</span>
+            <input id="s-maps" type="url" placeholder="https://maps.app.goo.gl/…">
+          </label>
+        </div>
+        <button class="btn btn-gold" type="submit">Save settings</button>
+        <p class="form-msg" id="settings-msg" role="alert"></p>
+      </form>
+    </section>
+  </div>
+</main>
+
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@netlify/blobs": "^8.0.0"
+  },
+  "description": "J Promise Vesture \u2014 Wear the promise legacy. Fashion storefront with admin dashboard and WhatsApp ordering, hosted on Netlify.",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "j-promise-vesture",
+  "private": true,
+  "scripts": {
+    "deploy": "netlify deploy --prod",
+    "dev": "netlify dev"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
